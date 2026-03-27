@@ -8,8 +8,12 @@ const cron = require("node-cron");
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 
 const app = express();
-const allowedOrigins = process.env.CORS_ORIGINS ? process.env.CORS_ORIGINS.split(",") : ["*"];
-app.use(cors({ origin: allowedOrigins }));
+const corsOrigin = process.env.CORS_ORIGINS || "*";
+app.use(cors({ 
+    origin: corsOrigin === "*" ? "*" : corsOrigin.split(","),
+    methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
 app.use(express.json());
 
 // --- Initialize Gemini AI ---
